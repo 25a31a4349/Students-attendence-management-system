@@ -1,0 +1,60 @@
+#include <stdio.h>
+
+int main()
+{
+    int students, days = 0;
+    int i, choice;
+    int attendance[100][100];
+    int present_days;
+    float percentage;
+
+    printf("Enter number of students in the class: ");
+    scanf("%d", &students);
+
+    while (1)
+    {
+        printf("\nDay %d Attendance\n", days + 1);
+
+        for (i = 0; i < students; i++)
+        {
+            printf("Is student %d present? (1 = Yes, 0 = No): ", i + 1);
+            scanf("%d", &attendance[i][days]);
+        }
+
+        days++;
+
+        printf("\nDo you want attendance percentage?\n");
+        printf("1. Yes\n");
+        printf("2. No (Take next day's attendance)\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            printf("\n--- Attendance Report ---\n");
+
+            for (i = 0; i < students; i++)
+            {
+                present_days = 0;
+
+                for (int j = 0; j < days; j++)
+                {
+                    if (attendance[i][j] == 1)
+                    {
+                        present_days++;
+                    }
+                }
+
+                percentage = ((float)present_days / days) * 100;
+
+                printf("Student %d:\n", i + 1);
+                printf("Days Present = %d\n", present_days);
+                printf("Attendance Percentage = %.2f%%\n\n", percentage);
+            }
+
+            break; 
+        }
+    }
+
+    return 0;
+}
